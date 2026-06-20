@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A state-of-the-art interactive student registration portal with dark mode support, form validation, and student card receipt generation.">
+  <title>Aura University | Student Registration Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-wrapper">
+      <div class="logo-area">
+        <div class="logo-icon">A</div>
+        <span class="logo-text">Aura Portal</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-link active" data-target="dashboardPanel" id="navDashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
+          Dashboard
+        </button>
+        <button class="nav-link" data-target="registrationPanel" id="navRegister">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+          </svg>
+          Register Form
+        </button>
+        <button class="nav-link" data-target="directoryPanel" id="navDirectory">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+          </svg>
+          Directory
+        </button>
+      </nav>
+
+      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+        <!-- Sun Icon -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- App Wrapper -->
+  <main class="app-container">
+
+    <!-- ==================== DASHBOARD PANEL ==================== -->
+    <section id="dashboardPanel" class="app-panel active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <h1 class="hero-title">Welcome to the Aura Academic Portal</h1>
+          <p class="hero-subtitle">Streamline your academic journey. Register as a student, view class lists, and access your virtual student identification credentials in one integrated hub.</p>
+          <button class="btn btn-primary" onclick="app.switchView('registrationPanel')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Begin New Registration
+          </button>
+        </div>
+        <div class="hero-graphics">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="50%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="80" fill="url(#logoGrad)" fill-opacity="0.15" stroke="url(#logoGrad)" stroke-width="4" stroke-dasharray="10 5" />
+            <path d="M60 140V90C60 78.9543 68.9543 70 80 70H120C131.046 70 140 78.9543 140 90V140" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="22" fill="url(#logoGrad)" />
+            <path d="M50 145H150" stroke="url(#logoGrad)" stroke-width="8" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="dashboard-grid">
+        <div class="glass-card stat-card">
+          <div class="stat-icon primary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="statTotalStudents">0</div>
+            <div class="stat-label">Total Registered</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="statDepartments">0</div>
+            <div class="stat-label">Departments Represented</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon accent">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value">Fall 2026</div>
+            <div class="stat-label">Active Enrollment Term</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-split">
+        <!-- Quick links / Actions -->
+        <div class="glass-card">
+          <h2 class="gradient-header" style="font-size: 1.35rem; margin-bottom: 20px;">Quick Shortcuts</h2>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn btn-secondary" onclick="app.switchView('directoryPanel')" style="justify-content: flex-start;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.23 13.44l-2.277-2.277m0 0a3.5 3.5 0 114.884-4.884l-2.277 2.277z" />
+              </svg>
+              Search Student Directory
+            </button>
+            <button class="btn btn-secondary" onclick="app.switchView('registrationPanel')" style="justify-content: flex-start;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add a New Student Profile
+            </button>
+            <button class="btn btn-secondary" id="exportMockDataBtn" style="justify-content: flex-start;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Populate Demo Records
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Registrations -->
+        <div class="glass-card">
+          <h2 class="gradient-header" style="font-size: 1.35rem; margin-bottom: 20px;">Recent Enrollees</h2>
+          <div class="activity-list" id="recentActivityList">
+            <!-- Dynamically populated or empty state -->
+            <div class="empty-state-small">No recent signups. Be the first to register!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REGISTRATION PANEL ==================== -->
+    <section id="registrationPanel" class="app-panel">
+      <div class="glass-card form-card">
+        <h1 class="gradient-header">Student Registration</h1>
+        <p class="sub-header">Please fill in the required fields across the steps to submit enrollment.</p>
+
+        <!-- Progress Steps Tracker -->
+        <div class="progress-bar-container">
+          <div class="progress-line-active" id="progressLine"></div>
+          <div class="progress-step active" data-step="1">
+            1
+            <span class="progress-step-label">Personal</span>
+          </div>
+          <div class="progress-step" data-step="2">
+            2
+            <span class="progress-step-label">Academic</span>
+          </div>
+          <div class="progress-step" data-step="3">
+            3
+            <span class="progress-step-label">Uploads</span>
+          </div>
+          <div class="progress-step" data-step="4">
+            4
+            <span class="progress-step-label">Review</span>
+          </div>
+        </div>
+
+        <!-- Main Form Element -->
+        <form id="registrationForm" novalidate>
+          
+          <!-- STEP 1: Personal Info -->
+          <div class="form-step active" data-step="1">
+            <div class="form-grid">
+              
+              <!-- Avatar Upload Container -->
+              <div class="form-group full-width" style="align-items: center; margin-bottom: 12px;">
+                <label>Profile Portrait</label>
+                <div class="image-preview-container" id="imagePreviewContainer" style="display:none;">
+                  <img src="" id="photoPreview" class="image-preview" alt="Profile preview">
+                  <button type="button" class="btn btn-danger-outline" id="removePhotoBtn" style="padding: 6px 12px; font-size: 0.8rem;">
+                    Remove Photo
+                  </button>
+                </div>
+                <div class="upload-container" id="avatarUploadArea" style="width: 100%; max-width: 320px;">
+                  <div class="upload-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+                    </svg>
+                  </div>
+                  <span class="upload-text">Upload Portrait</span>
+                  <span class="upload-subtext">JPEG, PNG or WebP up to 2MB</span>
+                  <input type="file" id="studentAvatar" class="file-input" accept="image/*">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="required-dot">*</span></label>
+                <input type="text" id="fullName" placeholder="e.g. Johnathan Doe" required>
+                <span class="error-message">Please enter the student's full name (at least 3 characters).</span>
+              </div>
+
+              <div class="form-group">
+                <label for="emailAddress">Email Address <span class="required-dot">*</span></label>
+                <input type="email" id="emailAddress" placeholder="e.g. john.doe@aura.edu" required>
+                <span class="error-message">Please enter a valid academic/personal email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="phoneNumber">Phone Number <span class="required-dot">*</span></label>
+                <input type="tel" id="phoneNumber" placeholder="e.g. +1 (555) 019-2834" required>
+                <span class="error-message">Please enter a valid 10+ digit phone number.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="birthDate">Date of Birth <span class="required-dot">*</span></label>
+                <input type="date" id="birthDate" required>
+                <span class="error-message">Student must be at least 16 years of age to enroll.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Gender Identifier <span class="required-dot">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="Male" checked>
+                    Male
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="Female">
+                    Female
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="gender" value="Other">
+                    Non-binary / Other
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- STEP 2: Academic Info -->
+          <div class="form-step" data-step="2">
+            <div class="form-grid">
+              
+              <div class="form-group">
+                <label for="department">Academic Department <span class="required-dot">*</span></label>
+                <select id="department" required>
+                  <option value="" disabled selected>Choose a department...</option>
+                  <option value="Computer Science">Computer Science & Eng</option>
+                  <option value="Business School">Business Administration</option>
+                  <option value="Creative Arts">Fine Arts & Design</option>
+                  <option value="Natural Sciences">Natural Sciences & Physics</option>
+                </select>
+                <span class="error-message">Please select an academic department.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="course">Program / Course Major <span class="required-dot">*</span></label>
+                <select id="course" required disabled>
+                  <option value="" disabled selected>Please select a department first...</option>
+                </select>
+                <span class="error-message">Please select a course major.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="enrollmentTerm">Enrollment Term <span class="required-dot">*</span></label>
+                <select id="enrollmentTerm" required>
+                  <option value="Fall 2026" selected>Fall Semester 2026</option>
+                  <option value="Spring 2027">Spring Semester 2027</option>
+                  <option value="Summer 2027">Summer Term 2027</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="studyMode">Mode of Study <span class="required-dot">*</span></label>
+                <select id="studyMode" required>
+                  <option value="Full-Time" selected>Full-Time (On Campus)</option>
+                  <option value="Part-Time">Part-Time (Evening Classes)</option>
+                  <option value="Distance">Remote/Distance Learning</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- STEP 3: Terms & Verifications -->
+          <div class="form-step" data-step="3">
+            <div class="form-grid" style="grid-template-columns: 1fr;">
+              
+              <div class="glass-card" style="padding: 24px; background: var(--bg-primary);">
+                <h3 style="font-size: 1rem; margin-bottom: 12px;">Verification Requirements</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                  To complete registration, please verify that you hold legal identity documentation (Passport, State ID, or Driver's License) which will be requested upon arrival on campus.
+                </p>
+                <div class="form-group">
+                  <label class="checkbox-option">
+                    <input type="checkbox" id="idAgreement" required>
+                    I confirm I hold valid legal photo identification.
+                  </label>
+                  <span class="error-message" style="margin-left: 26px;">You must acknowledge this before submitting.</span>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 12px;">
+                <label class="checkbox-option">
+                  <input type="checkbox" id="termsAgreement" required>
+                  I agree to Aura University's academic honor codes and privacy terms.
+                </label>
+                <span class="error-message" style="margin-left: 26px;">Consent to the terms is mandatory to register.</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- STEP 4: Review Details -->
+          <div class="form-step" data-step="4">
+            
+            <div class="review-photo-container">
+              <img src="" id="reviewPhoto" class="review-photo" alt="Student thumbnail">
+              <div>
+                <h3 id="reviewName" style="font-size: 1.2rem; font-weight: 700;">-</h3>
+                <span class="badge badge-info" id="reviewDeptBadge">-</span>
+              </div>
+            </div>
+
+            <div class="review-section">
+              <div class="review-section-header">Personal Information</div>
+              <div class="review-grid">
+                <div class="review-item">
+                  <span class="review-label">Email Address</span>
+                  <span class="review-value" id="reviewEmail">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Phone Number</span>
+                  <span class="review-value" id="reviewPhone">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Date of Birth</span>
+                  <span class="review-value" id="reviewDOB">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Gender</span>
+                  <span class="review-value" id="reviewGender">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-section">
+              <div class="review-section-header">Academic Choices</div>
+              <div class="review-grid">
+                <div class="review-item">
+                  <span class="review-label">Major course</span>
+                  <span class="review-value" id="reviewCourse">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Enrollment Term</span>
+                  <span class="review-value" id="reviewTerm">-</span>
+                </div>
+                <div class="review-item">
+                  <span class="review-label">Mode of Study</span>
+                  <span class="review-value" id="reviewMode">-</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Form Buttons Footer -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="prevStepBtn" style="visibility: hidden;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+              Previous Step
+            </button>
+            <button type="button" class="btn btn-primary" id="nextStepBtn">
+              Next Step
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT DIRECTORY ==================== -->
+    <section id="directoryPanel" class="app-panel">
+      <div class="glass-card">
+        <h1 class="gradient-header">Student Records Directory</h1>
+        <p class="sub-header">Search, filter, and inspect registered student details or print registration badges.</p>
+
+        <!-- Search Controls Bar -->
+        <div class="directory-controls">
+          <div class="search-input-wrapper">
+            <span class="search-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+              </svg>
+            </span>
+            <input type="text" id="searchField" placeholder="Search by name, email or student ID...">
+          </div>
+
+          <select id="filterDept" class="filter-select">
+            <option value="All">All Departments</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Business School">Business School</option>
+            <option value="Creative Arts">Creative Arts</option>
+            <option value="Natural Sciences">Natural Sciences</option>
+          </select>
+
+          <div class="view-toggle-container">
+            <button class="view-toggle-btn active" id="viewGridBtn" title="Grid View">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+            </button>
+            <button class="view-toggle-btn" id="viewTableBtn" title="Table View">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Dynamic Content Container -->
+        <div id="studentListContainer" class="student-list-container">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL OVERLAY: BADGE PRINTING ==================== -->
+  <div class="modal-overlay" id="printModalOverlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Student Registration Badge</h2>
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="id-receipt-container">
+          
+          <!-- Badge Layout -->
+          <div class="student-id-badge" id="studentIdBadgePrint">
+            <div class="badge-header">
+              <div class="badge-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.62 48.62 0 0112 20.9c4.756 0 9.213-1.354 13-3.707-.123-2.1-.284-4.2-.49-6.347m-20.26 0a48.167 48.167 0 00-2.122 3.196m20.26-3.196a48.168 48.168 0 012.122 3.196m-21.737-3.196l10.87-5.435a2.25 2.25 0 011.74 0l10.87 5.435m-21.737 0M12 14v4" />
+                </svg>
+                Aura University
+              </div>
+              <div class="badge-type">Student ID</div>
+            </div>
+
+            <div class="badge-details">
+              <img src="" id="badgeAvatar" class="badge-avatar" alt="Avatar">
+              
+              <div class="badge-fields">
+                <div class="badge-field span-2">
+                  <span class="badge-field-label">Student Name</span>
+                  <span class="badge-field-value" id="badgeName">Johnathan Doe</span>
+                </div>
+                <div class="badge-field">
+                  <span class="badge-field-label">Student ID</span>
+                  <span class="badge-field-value" id="badgeID">AU-98310</span>
+                </div>
+                <div class="badge-field">
+                  <span class="badge-field-label">Department</span>
+                  <span class="badge-field-value" id="badgeDept">Comp Science</span>
+                </div>
+                <div class="badge-field span-2">
+                  <span class="badge-field-label">Major course</span>
+                  <span class="badge-field-value" id="badgeCourse">Software Engineering</span>
+                </div>
+                <div class="badge-field">
+                  <span class="badge-field-label">Enrollment Term</span>
+                  <span class="badge-field-value" id="badgeTerm">Fall 2026</span>
+                </div>
+                <div class="badge-field">
+                  <span class="badge-field-label">Mode of Study</span>
+                  <span class="badge-field-value" id="badgeStudyMode">Full-Time</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="badge-barcode">
+              <div class="barcode-stripes"></div>
+              <span class="barcode-text" id="badgeBarcodeText">AU98310</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCancelBtn">Dismiss</button>
+        <button class="btn btn-primary" id="modalPrintBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-14.326 0C3.768 7.44 3 8.375 3 9.456v6.294a2.25 2.25 0 002.25 2.25h1.091" />
+          </svg>
+          Print Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Aura University Portal. All rights reserved. Designed for academic success.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
